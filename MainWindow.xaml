@@ -1,0 +1,101 @@
+﻿<Window x:Class="_11._1Books.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:_11._1Books"
+        mc:Ignorable="d"
+        Title="Book Inventory" Height="450" Width="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="60"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <Label Grid.Row="0" HorizontalAlignment="Center" Content="Books in Library" FontSize="22" FontWeight="Bold"/>
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="500"/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <DataGrid Name="BookGrid" Grid.Column="0"  BorderBrush="Black" BorderThickness="2" AutoGenerateColumns="False" IsReadOnly="True">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ISBN" Binding="{Binding ISBN}" Width="75"/>
+                    <DataGridTextColumn Header="Title" Binding="{Binding Title}"/>
+                    <DataGridTextColumn Header="Author" Binding="{Binding Author}"/>
+                    <DataGridTextColumn Header="Genre" Binding="{Binding Genre}"/>
+                    <DataGridTemplateColumn Header="Update Book">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button Content="Edit" Click="UpdateBookforEdit" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn Header="Delete Book">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button Content="Delete" Click="DeleteBook" Foreground="Red"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+            <Grid Grid.Column=" 2">
+                <Grid.RowDefinitions>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                </Grid.RowDefinitions>
+                <Border Grid.Row="0" BorderBrush="Cyan" BorderThickness="2">
+                    <StackPanel Margin="3">
+                        <Label Content="Add Book" HorizontalAlignment="Center" FontSize="14" FontWeight="DemiBold"/>
+                        <Grid Margin="5" x:Name="AddBookGrid">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                            </Grid.RowDefinitions>
+                            <Label Grid.Row="0" Grid.Column="0" Content="Book Title" HorizontalAlignment="Center"/>
+                            <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding Title}"/>
+                            <Label Grid.Row="1" Grid.Column="0" Content="Book Author" HorizontalAlignment="Center"/>
+                            <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding Author}"/>
+                            <Label Grid.Row="2" Grid.Column="0" Content="Book Genre" HorizontalAlignment="Center"/>
+                            <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding Genre}"/>
+                            <Button Grid.Row="4" Grid.ColumnSpan="2" Content="Add" Click="AddBook"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+                <Border Grid.Row="1" BorderBrush="ForestGreen" BorderThickness="2">
+                    <StackPanel Margin="3">
+                        <Label Content="Update Book" HorizontalAlignment="Center" FontSize="14" FontWeight="DemiBold"/>
+                        <Grid Margin="3" x:Name="UpdateBookGrid">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                            </Grid.RowDefinitions>
+                            <Label Grid.Row="0" Grid.Column="0" Content="Book Title" HorizontalAlignment="Center"/>
+                            <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding Title}"/>
+                            <Label Grid.Row="1" Grid.Column="0" Content="Book Author" HorizontalAlignment="Center"/>
+                            <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding Author}"/>
+                            <Label Grid.Row="2" Grid.Column="0" Content="Book Genre" HorizontalAlignment="Center"/>
+                            <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding Genre}"/>
+                            <Button Grid.Row="4" Grid.ColumnSpan="2" Content="Update" Click="UpdateBook"/>
+                        </Grid>
+
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>
